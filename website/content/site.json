@@ -57,7 +57,13 @@
     }
   },
   "contact": {
-    "email": "hb9349@my.utexas.edu",
+    "emails": [
+      "virinchi.devarakonda@my.utexas.edu",
+      "monte.lasorsa@my.utexas.edu",
+      "kristin.houser@my.utexas.edu",
+      "karan.prasad@my.utexas.edu",
+      "hb9349@my.utexas.edu"
+    ],
     "label": "Questions? Email the organizing team"
   },
   "features": {
@@ -337,7 +343,7 @@
       },
       {
         "q": "Who do I contact?",
-        "a": "Email the organizing team at hb9349@my.utexas.edu."
+        "a": "Email the organizing team at virinchi.devarakonda@my.utexas.edu, monte.lasorsa@my.utexas.edu, kristin.houser@my.utexas.edu, karan.prasad@my.utexas.edu or hb9349@my.utexas.edu."
       }
     ]
   },
@@ -666,7 +672,7 @@
       },
       {
         "label": "Contact",
-        "href": "mailto:hb9349@my.utexas.edu"
+        "href": "mailto:virinchi.devarakonda@my.utexas.edu,monte.lasorsa@my.utexas.edu,kristin.houser@my.utexas.edu,karan.prasad@my.utexas.edu,hb9349@my.utexas.edu"
       }
     ]
   },
