@@ -28,6 +28,9 @@ export function Hero() {
               {content.hero.secondaryCta}
             </ButtonLink>
           </div>
+          {!content.features.applicationsLive && (
+            <p className="mt-4 text-sm font-semibold text-charcoal">{content.hero.openNote}</p>
+          )}
 
           <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-limestone pt-8 sm:grid-cols-4">
             {keyDates.map((k) => (

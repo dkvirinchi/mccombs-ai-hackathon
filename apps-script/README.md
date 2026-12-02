@@ -22,7 +22,7 @@ A tiny web app that takes the form's JSON, validates it, writes one row per appl
    | `TEST_SHEET_ID` | test spreadsheet ID |
    | `RESUME_FOLDER_ID` | Drive folder ID for resumes (from the folder URL), shared with organizers only |
    | `APPLICATIONS_OPEN` | `2026-11-09T09:00:00-06:00` (same as `dates.applicationsOpen` in `site.json`) |
-   | `APPLICATIONS_CLOSE` | `2026-12-15T23:59:00-06:00` (same as `dates.applicationsClose` in `site.json`) |
+   | `APPLICATIONS_CLOSE` | `2027-01-22T23:59:00-06:00` (same as `dates.applicationsClose` in `site.json`) |
    | `SEND_EMAIL` | `false` until launch, then `true` |
    | `FROM_NAME` | `McCombs AI Hackathon` |
    | `REPLY_TO` | organizer inbox |

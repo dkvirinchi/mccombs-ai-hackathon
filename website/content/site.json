@@ -42,7 +42,7 @@
   },
   "dates": {
     "applicationsOpen": "2026-11-09T09:00:00-06:00",
-    "applicationsClose": "2026-12-15T23:59:00-06:00",
+    "applicationsClose": "2027-01-22T23:59:00-06:00",
     "decisionsBy": "2027-01-22",
     "bootCamp": "2027-02-05",
     "bootCampTime": "9 AM to 3 PM",
@@ -94,6 +94,7 @@
     "headline": "From business problem to working AI product in one week.",
     "subhead": "A build sprint for McCombs MBA students, working on real problems from partner companies. A full-day boot camp on Friday, Feb 5 gives every participant the tools to build. Coding experience is not required.",
     "primaryCta": "Apply now",
+    "openNote": "Applications open soon. The deadline to apply is Friday, Jan 22, 2027.",
     "secondaryCta": "How it works",
     "keyDatesLabel": "Key dates",
     "typedLabel": "Problem statement",
@@ -649,7 +650,7 @@
   "applyCta": {
     "heading": "Applications open soon",
     "body": "About 100 seats. Teams preferred. Full attendance at the Feb 5 boot camp required. Decisions by email by Jan 22, 2027.",
-    "closeNote": "Applications close Tuesday, Dec 15, 2026 at 11:59 PM CT.",
+    "closeNote": "Applications close Friday, Jan 22, 2027 at 11:59 PM CT.",
     "cta": "Apply now"
   }
 }
