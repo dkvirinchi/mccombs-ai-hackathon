@@ -4,7 +4,7 @@
     "siteName": "McCombs AI Hackathon",
     "title": "McCombs AI Hackathon 2027",
     "description": "A one-week build sprint in spring 2027 where McCombs MBA teams turn real company problems into working AI products. Boot camp on Feb 5, 2027. No coding experience required.",
-    "url": "TODO https://mccombs-ai-hackathon.vercel.app",
+    "url": "https://www.mccombshackathon.com",
     "ogImage": "/og.png",
     "logo": "/logo.png",
     "logoAlt": "MBA Tech Club"
@@ -638,7 +638,7 @@
     },
     "confirmation": {
       "heading": "Application received.",
-      "body": "The organizing team has been notified, and we'll send a confirmation to {email} soon. We'll email you by {decisionsBy} to let you know if you've been selected.",
+      "body": "The organizing team has been notified, and we'll send a confirmation to your email soon. We'll email you by {decisionsBy} to let you know if you've been selected.",
       "resubmittedBody": "We already had an application with this EID. We will use the newest one.",
       "idLabel": "Reference",
       "teamNote": "Remind each member of \"{teamName}\" to submit their own application with the same team name.",
