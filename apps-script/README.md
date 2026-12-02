@@ -25,6 +25,7 @@ A tiny web app that takes the form's JSON, validates it, writes one row per appl
    | `APPLICATIONS_CLOSE` | `2027-01-22T23:59:00-06:00` (same as `dates.applicationsClose` in `site.json`) |
    | `SEND_EMAIL` | `true` to email each applicant a confirmation automatically; `false` if organizers confirm by hand |
    | `NOTIFY_EMAILS` | Comma-separated organizer addresses that get a notice for every application. Leave empty to skip. |
+   | `NOTIFY_TEST` | `true` to also send notices for test-link submissions. Turn it off after testing. |
    | `FROM_NAME` | `McCombs AI Hackathon` |
    | `REPLY_TO` | organizer inbox |
    | `DECISIONS_BY` | Human-readable date, `Feb 1, 2027` |
@@ -47,9 +48,9 @@ Then Deploy > Manage deployments > edit the existing deployment > New version. T
 
 ## How it works
 
-- `Code.js` handles `doPost`: honeypot check, open window, `validate()`, LockService lock, `upsertApplication()`, `sendConfirmation()`.
+- `Code.js` handles `doPost`: honeypot check, open window, `validate()`, LockService lock, `appendApplication()`, `sendConfirmation()`.
 - `validate.js` mirrors the rules in `website/src/lib/schema.ts`. Change both together.
-- `sheet.js` finds an existing row by EID. A resubmission overwrites the row, keeps the first timestamp and ID, and sets the Duplicate flag. The resume is replaced by whatever the new submission carries: a new file replaces the old one in Drive, and no file withdraws it (the old file is trashed and the share opt-in cleared). Decision and Team assignment are never touched.
+- `sheet.js` appends one row per submission and never changes an existing row. A second submission for the same EID becomes a new row with its own ID, and its Duplicate flag names the earlier row. Organizers choose which row to keep; the newest is the lowest one. Earlier resumes stay in Drive, linked from their own rows. `Team rows found` counts every row, so a repeat submission raises a team's count until the older row is deleted.
 - `Team rows found` and `Priority tier` are formulas so they stay live and organizers can change the rule in the Sheet.
 - Organizer notices: when `NOTIFY_EMAILS` is set, each saved application sends one email to those addresses with the applicant's name, email, program, team and reference. Replying goes to the applicant.
 - Email quota: Google counts every recipient, so a notice to three organizers uses three. A consumer Gmail account sends about 100 emails a day, a Workspace account about 1,500. Deploy from a Workspace account if possible.

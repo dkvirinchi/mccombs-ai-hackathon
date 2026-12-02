@@ -53,18 +53,16 @@ function doPost(e) {
     lock.waitLock(30000);
     var result;
     try {
-      result = upsertApplication(sheet, v.data, now);
+      result = appendApplication(sheet, v.data, now);
     } catch (err) {
       trashResume(newResumeLink); // the row was not written, so don't leave the file behind
       throw err;
     } finally {
       lock.releaseLock();
     }
-    // A resubmission replaces the earlier resume (or withdraws it). Trash the old file so the
-    // folder only ever holds the file linked from the Sheet.
-    if (result.previousResumeLink && result.previousResumeLink !== newResumeLink) trashResume(result.previousResumeLink);
 
-    sendConfirmation(v.data, result);
+    // Test-link submissions never email the address typed into the form (see email.js).
+    sendConfirmation(v.data, result, env);
     sendOrganizerNotice(v.data, result, env);
     return json({ ok: true, id: result.id, resubmission: result.resubmission });
   } catch (err) {

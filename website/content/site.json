@@ -616,7 +616,7 @@
     "confirmation": {
       "heading": "Application received.",
       "body": "We'll send a confirmation to {email}. We'll email you by {decisionsBy} to let you know if you've been selected.",
-      "resubmittedBody": "Your earlier application has been updated. The newest answers are the ones we will use.",
+      "resubmittedBody": "We already had an application with this EID. We will use the newest one.",
       "idLabel": "Reference",
       "teamNote": "Remind each member of \"{teamName}\" to submit their own application with the same team name.",
       "homeCta": "Back to the site"

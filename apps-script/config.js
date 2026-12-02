@@ -13,6 +13,7 @@
  *   APPLICATIONS_CLOSE   ISO date-time, must match dates.applicationsClose in website/content/site.json, e.g. 2027-01-22T23:59:00-06:00 (prod only)
  *   SEND_EMAIL           "true" to send confirmation emails to applicants, anything else to skip
  *   NOTIFY_EMAILS        Comma-separated organizer addresses that get a notice for every application; empty to skip
+ *   NOTIFY_TEST          "true" to also send notices for test-link submissions; leave off outside testing
  *   FROM_NAME            Sender name shown in the confirmation email
  *   REPLY_TO             Reply-to address for the confirmation email
  *   DECISIONS_BY         Human-readable date shown in the email, e.g. "Feb 1, 2027"
@@ -101,7 +102,7 @@ var EMAIL = {
     "The McCombs AI Hackathon organizing team",
   teamLine:
     "Team: {teamName}. Remind each teammate to submit their own application with the same team name.\n\n",
-  resubmitLine: "This replaces your earlier application. We'll use the newest answers.\n\n",
+  resubmitLine: "We already had an application with this EID. We'll use the newest one.\n\n",
 };
 
 function col(name) {

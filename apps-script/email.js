@@ -6,7 +6,12 @@ function fill(template, vars) {
   }, template);
 }
 
-function sendConfirmation(d, result) {
+/**
+ * Applicant confirmation. Production only: the form's env flag comes from the browser, so a
+ * test-link submission must not be able to make this account send mail to an arbitrary address.
+ */
+function sendConfirmation(d, result, env) {
+  if (env !== "prod") return false;
   if (prop("SEND_EMAIL", "false") !== "true") return false;
   var vars = {
     name: d.firstName,
@@ -30,7 +35,7 @@ function sendConfirmation(d, result) {
     return true;
   } catch (err) {
     // Email failure must not fail the submission; the row is already saved.
-    console.error("Confirmation email failed for " + d.email + ": " + err);
+    console.error("Confirmation email failed for " + result.id + ": " + err);
     return false;
   }
 }
@@ -38,7 +43,8 @@ function sendConfirmation(d, result) {
 /**
  * Organizer notice: one email to the NOTIFY_EMAILS addresses for every saved application,
  * so organizers can follow up by hand. Skipped when NOTIFY_EMAILS is empty.
- * Test-link submissions are marked [TEST]. Details stay in the Sheet; the email carries
+ * Test-link submissions are marked [TEST] and only send when NOTIFY_TEST is "true", so test
+ * traffic cannot use up the daily email quota. Details stay in the Sheet; the email carries
  * only what is needed to recognize the applicant.
  */
 function sendOrganizerNotice(d, result, env) {
@@ -48,9 +54,10 @@ function sendOrganizerNotice(d, result, env) {
     .filter(function (e) { return e.length > 0; })
     .join(",");
   if (!to) return false;
+  if (env !== "prod" && prop("NOTIFY_TEST", "false") !== "true") return false;
 
   var tag = env === "prod" ? "" : "[TEST] ";
-  var kind = result.resubmission ? "Updated application" : "New application";
+  var kind = result.resubmission ? "Repeat application (same EID)" : "New application";
   var lines = [
     kind + " for the McCombs AI Hackathon.",
     "",
