@@ -1,5 +1,5 @@
 /**
- * Sheet access: open the right spreadsheet, create headers, upsert a row by EID,
+ * Sheet access: open the right spreadsheet, create headers, append one row per submission,
  * and keep the computed columns as live formulas so organizers can tweak them.
  */
 
@@ -49,11 +49,22 @@ function computedFormulas(row) {
   return { teamRows: teamRows, captains: captains, tier: tier };
 }
 
+/**
+ * Applicant text goes into the Sheet as plain text, never as a formula. Sheets treats a cell
+ * that starts with = + - or @ as a formula, so those get a leading apostrophe, which Sheets
+ * hides and which forces text.
+ */
+function safeCell(v) {
+  var s = String(v === null || v === undefined ? "" : v);
+  return /^[=+\-@\t\r\n]/.test(s) ? "'" + s : s;
+}
+
 function findRowByEid(sheet, eid) {
   var last = sheet.getLastRow();
   if (last < 2) return 0;
   var values = sheet.getRange(2, col("EID"), last - 1, 1).getValues();
-  for (var i = 0; i < values.length; i++) {
+  // Search from the bottom: with several submissions for one EID, the newest is the last one.
+  for (var i = values.length - 1; i >= 0; i--) {
     if (String(values[i][0]).trim().toLowerCase() === eid) return i + 2;
   }
   return 0;
@@ -85,9 +96,8 @@ function saveResume(d, env) {
 }
 
 /**
- * Move a resume file to the Drive trash, given the link stored in the Sheet.
- * Best effort: a file that is already gone, or a cell holding something other than a Drive link,
- * is skipped with a warning rather than failing the submission.
+ * Move a resume file to the Drive trash, given its link. Only used to clean up a file whose
+ * row could not be written. Best effort: a failure is logged, not raised.
  */
 function trashResume(link) {
   var m = String(link || "").match(/\/d\/([A-Za-z0-9_-]+)/);
@@ -95,38 +105,31 @@ function trashResume(link) {
   try {
     DriveApp.getFileById(m[1]).setTrashed(true);
   } catch (err) {
-    console.warn("Could not trash old resume " + link + ": " + err.message);
+    console.warn("Could not trash resume " + link + ": " + err.message);
   }
 }
 
 /**
- * Append or overwrite the applicant's row. Call inside a LockService lock.
- * Resubmissions keep the first Timestamp and Submission ID and bump the Duplicate flag.
- * Everything else, including the resume and the share opt-in, is replaced by the newest answers,
- * so an applicant can withdraw a resume or revoke consent by resubmitting without one.
- * The caller trashes previousResumeLink once the new row is written.
- * @returns {{id: string, row: number, resubmission: boolean, previousResumeLink: string}}
+ * Append the application as a new row. Call inside a LockService lock.
+ * Existing rows are never changed or removed, so a second submission for the same EID cannot
+ * destroy the first one, whoever sent it. The new row gets its own Submission ID, and its
+ * Duplicate flag points at the earlier row so organizers can pick the one to keep.
+ * Earlier resumes stay in Drive, each linked from its own row.
+ * @returns {{id: string, row: number, resubmission: boolean}}
  */
-function upsertApplication(sheet, d, now) {
+function appendApplication(sheet, d, now) {
   var existingRow = findRowByEid(sheet, d.eid);
   var resubmission = existingRow > 0;
-  var row = resubmission ? existingRow : sheet.getLastRow() + 1;
+  var row = sheet.getLastRow() + 1;
 
-  var id, timestamp, duplicateFlag, previousResumeLink = "";
+  var id = newSubmissionId();
+  var timestamp = now;
+  var duplicateFlag = "";
   var resumeLink = d.resumeLink;
   var resumeShare = d.resumeShare;
   if (resubmission) {
-    id = String(sheet.getRange(row, col("Submission ID")).getValue()) || newSubmissionId();
-    timestamp = sheet.getRange(row, col("Timestamp")).getValue() || now;
-    var prev = String(sheet.getRange(row, col("Duplicate flag")).getValue());
-    var m = prev.match(/Resubmitted (\d+)/);
-    var count = (m ? parseInt(m[1], 10) : 0) + 1;
-    duplicateFlag = "Resubmitted " + count + (count === 1 ? " time" : " times") + ", last " + formatStamp(now);
-    previousResumeLink = String(sheet.getRange(row, col("Resume link")).getValue());
-  } else {
-    id = newSubmissionId();
-    timestamp = now;
-    duplicateFlag = "";
+    var earlierId = String(sheet.getRange(existingRow, col("Submission ID")).getValue());
+    duplicateFlag = "Same EID as row " + existingRow + (earlierId ? " (" + earlierId + ")" : "") + ". This row is newer.";
   }
 
   var f = computedFormulas(row);
@@ -134,14 +137,14 @@ function upsertApplication(sheet, d, now) {
   var values = [
     timestamp,
     id,
-    d.firstName,
-    d.lastName,
-    d.eid,
-    d.email,
+    safeCell(d.firstName),
+    safeCell(d.lastName),
+    safeCell(d.eid),
+    safeCell(d.email),
     LABELS.program[d.program],
     LABELS.applyingAs[d.applyingAs],
-    d.teamName,
-    d.teammateEmails.join(", "),
+    safeCell(d.teamName),
+    safeCell(d.teammateEmails.join(", ")),
     d.captain ? LABELS.captain[d.captain] : "",
     d.captainCommit ? "Yes" : "",
     LABELS.availability[d.bootCamp],
@@ -162,8 +165,8 @@ function upsertApplication(sheet, d, now) {
     duplicateFlag,
   ];
 
-  // Decision and Team assignment are organizer-owned; never overwrite them.
+  // Decision and Team assignment are organizer-owned; this only ever writes a new row.
   sheet.getRange(row, 1, 1, values.length).setValues([values]);
   sheet.getRange(row, col("Timestamp")).setNumberFormat("yyyy-mm-dd hh:mm");
-  return { id: id, row: row, resubmission: resubmission, previousResumeLink: previousResumeLink };
+  return { id: id, row: row, resubmission: resubmission };
 }

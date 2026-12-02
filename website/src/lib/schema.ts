@@ -14,6 +14,8 @@ const values = (list: { value: string }[]) => list.map((o) => o.value) as [strin
 
 export const EID_RE = /^[a-z]{2,8}[0-9]{1,6}$/i;
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Line breaks and other control characters are not allowed in names (mirrors CONTROL_RE in validate.js). */
+export const CONTROL_RE = /[\u0000-\u001f\u007f]/;
 
 /** Minimum number of business areas to rank. Applicants may rank more, up to all of them. */
 export const MIN_USE_CASES = 3;
@@ -21,7 +23,12 @@ export const RESUME_MAX_BYTES = 5 * 1024 * 1024;
 
 export const email = z.string().trim().toLowerCase().min(1, err.required).regex(EMAIL_RE, err.emailFormat);
 
-const personName = z.string().trim().min(1, err.nameLength).max(40, err.nameLength);
+const personName = z
+  .string()
+  .trim()
+  .min(1, err.nameLength)
+  .max(40, err.nameLength)
+  .refine((s) => !CONTROL_RE.test(s), err.nameLength);
 const availability = z.enum(values(opts.availability), { message: err.required });
 
 export const baseSchema = z.object({
@@ -71,7 +78,7 @@ export function teamErrors(values: TeamFields): {
   const self = values.email.trim().toLowerCase();
 
   let teamNameError: string | null = null;
-  if (teamName.length < 2 || teamName.length > 40) teamNameError = err.teamNameLength;
+  if (teamName.length < 2 || teamName.length > 40 || CONTROL_RE.test(teamName)) teamNameError = err.teamNameLength;
 
   let emailsError: string | null = null;
   if (emails.length < 1 || emails.length > 3) emailsError = err.teammateCount;

@@ -5,6 +5,8 @@
 
 var EID_RE = /^[a-z]{2,8}[0-9]{1,6}$/i;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Line breaks and other control characters are not allowed in names: they end up in file names and email subjects.
+var CONTROL_RE = /[\u0000-\u001f\u007f]/;
 var MIN_USE_CASES = 3; // applicants may rank more, up to all of them
 // A 5 MB PDF is about 6.7 million base64 characters.
 var RESUME_MAX_BASE64 = Math.ceil((5 * 1024 * 1024 * 4) / 3) + 4;
@@ -28,9 +30,9 @@ function validate(body) {
   var d = {};
 
   d.firstName = str(body.firstName);
-  if (d.firstName.length < 1 || d.firstName.length > 40) fields.firstName = "Please enter a name between 1 and 40 characters.";
+  if (d.firstName.length < 1 || d.firstName.length > 40 || CONTROL_RE.test(d.firstName)) fields.firstName = "Please enter a name between 1 and 40 characters.";
   d.lastName = str(body.lastName);
-  if (d.lastName.length < 1 || d.lastName.length > 40) fields.lastName = "Please enter a name between 1 and 40 characters.";
+  if (d.lastName.length < 1 || d.lastName.length > 40 || CONTROL_RE.test(d.lastName)) fields.lastName = "Please enter a name between 1 and 40 characters.";
 
   d.eid = str(body.eid).toLowerCase();
   if (!EID_RE.test(d.eid)) fields.eid = "An EID is letters followed by numbers, like abc123.";
@@ -50,7 +52,7 @@ function validate(body) {
   d.captainCommit = false;
   if (d.applyingAs === "team") {
     d.teamName = str(body.teamName);
-    if (d.teamName.length < 2 || d.teamName.length > 40) fields.teamName = "Team names are 2 to 40 characters.";
+    if (d.teamName.length < 2 || d.teamName.length > 40 || CONTROL_RE.test(d.teamName)) fields.teamName = "Team names are 2 to 40 characters.";
 
     var raw = Array.isArray(body.teammateEmails) ? body.teammateEmails : [];
     var emails = raw.map(function (e) { return str(e).toLowerCase(); }).filter(function (e) { return e.length > 0; });
