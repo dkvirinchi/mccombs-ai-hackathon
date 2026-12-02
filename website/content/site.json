@@ -638,7 +638,7 @@
     },
     "confirmation": {
       "heading": "Application received.",
-      "body": "We'll send a confirmation to {email}. We'll email you by {decisionsBy} to let you know if you've been selected.",
+      "body": "The organizing team has been notified, and we'll send a confirmation to {email} soon. We'll email you by {decisionsBy} to let you know if you've been selected.",
       "resubmittedBody": "We already had an application with this EID. We will use the newest one.",
       "idLabel": "Reference",
       "teamNote": "Remind each member of \"{teamName}\" to submit their own application with the same team name.",
