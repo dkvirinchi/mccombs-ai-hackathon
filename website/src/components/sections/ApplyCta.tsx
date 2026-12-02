@@ -13,7 +13,7 @@ export function ApplyCta() {
       <div className="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-36">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
           <div>
-            <h2 className="display text-4xl text-white sm:text-5xl md:text-6xl">{a.heading}</h2>
+            <h2 className="display text-4xl text-white sm:text-5xl md:text-6xl">{content.features.applicationsLive ? a.headingOpen : a.heading}</h2>
             <p className="mt-5 max-w-2xl text-lg text-limestone">{a.body}</p>
             <p className="mt-3 text-base font-semibold text-white">{a.closeNote}</p>
           </div>

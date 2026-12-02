@@ -7,7 +7,7 @@ import { PromptToProduct } from "./PromptToProduct";
 export function Hero() {
   const d = content.dates;
   const keyDates = [
-    { label: "Applications close", value: formatDate(d.applicationsClose) },
+    { label: "Applications close", value: formatDate(d.applicationsClose, { weekday: undefined, month: "long" }) },
     { label: "Boot camp", value: formatDate(d.bootCamp) },
     { label: "Build week", value: d.buildWindow.label },
     { label: "Demo day", value: d.demoDay.label },

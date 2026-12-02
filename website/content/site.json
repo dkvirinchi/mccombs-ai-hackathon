@@ -38,10 +38,10 @@
       "max": 4
     },
     "organizer": "McCombs Tech Club",
-    "venue": "TODO McCombs School of Business, Austin, TX"
+    "venue": "Rowling Hall, McCombs School of Business, Austin, TX"
   },
   "dates": {
-    "applicationsOpen": "2026-11-09T09:00:00-06:00",
+    "applicationsOpen": "2026-12-04T09:00:00-06:00",
     "applicationsClose": "2027-01-22T23:59:00-06:00",
     "decisionsBy": "2027-02-01",
     "bootCamp": "2027-02-05",
@@ -92,9 +92,9 @@
   "hero": {
     "eyebrow": "Spring 2027 · McCombs School of Business",
     "headline": "From business problem to working AI product in one week.",
-    "subhead": "A build sprint for McCombs MBA students, working on real problems from partner companies. A full-day boot camp on Friday, Feb 5 gives every participant the tools to build. Coding experience is not required.",
+    "subhead": "A build sprint for McCombs MBA students, working on real problems from partner companies. A full-day boot camp on Friday, Feb 5 gives every participant the tools to build, with AI tool access provided at no cost. Coding experience is not required.",
     "primaryCta": "Apply now",
-    "openNote": "Applications open soon. The deadline to apply is Friday, Jan 22, 2027.",
+    "openNote": "Applications open December 4, 2026. The deadline to apply is January 22, 2027.",
     "secondaryCta": "How it works",
     "keyDatesLabel": "Key dates",
     "typedLabel": "Problem statement",
@@ -208,7 +208,7 @@
     "lead": "A one-week build sprint",
     "body": [
       "Each team receives a real problem from a partner company and has one week to turn it into a working AI product. The deliverable is something people can use, not a slide deck.",
-      "The boot camp on Friday, Feb 5 covers the AI tools from the ground up and gives every participant the same starting point. Teams then build on their own schedule, with mentors available through the week, and present on demo day.",
+      "The boot camp runs 9 AM to 3 PM on Friday, Feb 5, on campus at Rowling Hall. It covers the AI tools from the ground up and gives every participant the same starting point. Teams then build on their own schedule, with mentors available through the week, and present on demo day.",
       "No coding or technical background is required. Teams of two to four are preferred; individual applicants are placed on teams."
     ],
     "stats": [
@@ -230,19 +230,42 @@
       }
     ]
   },
+  "takeaways": {
+    "heading": "What you take away",
+    "lead": "Why apply",
+    "items": [
+      {
+        "title": "Something you built",
+        "body": "A working AI product, built by your team for a real company problem."
+      },
+      {
+        "title": "A story to tell recruiters",
+        "body": "A concrete example of using AI to solve a business problem, from problem statement to demo."
+      },
+      {
+        "title": "The confidence to keep building",
+        "body": "Hands-on practice with the tools, so you can keep building after the week ends."
+      }
+    ],
+    "note": "No coding background required.",
+    "tools": {
+      "heading": "AI tool access is included",
+      "body": "Participants get the AI tool access they need to build, at no cost, mainly Claude Code and the tools around it. Each participant has a token allocation, and the boot camp teaches how to build within it."
+    }
+  },
   "whoCanApply": {
     "heading": "Who can apply",
     "lead": "Open to all McCombs MBA students",
     "groups": [
       {
-        "title": "Full-time MBA",
-        "tag": "Priority",
-        "body": "First-year and second-year full-time MBA students receive priority for seats."
+        "title": "All McCombs MBA programs",
+        "tag": "Eligible",
+        "body": "Students in every McCombs MBA program are eligible, including Full-time, Evening, Weekend and Executive MBA students."
       },
       {
-        "title": "All other McCombs MBA programs",
-        "tag": "Eligible",
-        "body": "Evening, Weekend and Executive MBA students are eligible. The boot camp runs all day on Friday, Feb 5, and full attendance is required."
+        "title": "In-person attendance",
+        "tag": "Required",
+        "body": "Participants must be able to attend all programming in person, starting with the full-day boot camp on Friday, Feb 5 at Rowling Hall."
       }
     ],
     "notes": [
@@ -257,8 +280,8 @@
     "steps": [
       {
         "title": "Boot camp",
-        "when": "Friday, Feb 5, 2027",
-        "body": "A full day on campus. Learn the AI tools, meet the partner companies and review their problem statements. Every participant leaves with the same toolkit."
+        "when": "Friday, Feb 5, 2027 · 9 AM to 3 PM · Rowling Hall",
+        "body": "A full day on campus at Rowling Hall. Learn the AI tools, meet the partner companies and review their problem statements. Every participant leaves with the same toolkit."
       },
       {
         "title": "Team up",
@@ -282,7 +305,7 @@
     "items": [
       {
         "q": "How much time does it take?",
-        "a": "One full day on Friday, Feb 5 for the boot camp, then about a week of building on your team's schedule. Most teams spend 15 to 25 hours during the build week. Demo day is a few hours."
+        "a": "One full day on Friday, Feb 5 for the boot camp (9 AM to 3 PM, on campus at Rowling Hall), then about a week of building on your team's schedule. Most teams spend 15 to 25 hours during the build week. Demo day is a few hours."
       },
       {
         "q": "Do I need to know how to code?",
@@ -290,7 +313,7 @@
       },
       {
         "q": "Which AI tools do we use, and who pays?",
-        "a": "TODO Tool access and credits are being confirmed with partners. Participants will not pay out of pocket. Details will be published here before applications close."
+        "a": "Participants get the AI tool access they need to build, at no cost. Each participant has a token allocation, and the boot camp teaches how to build within it. Teams build mainly with Claude Code and the tools around it."
       },
       {
         "q": "What if I do not have a team?",
@@ -390,7 +413,7 @@
         "checkboxLabel": "I'm in as my team's captain"
       },
       "bootCamp": {
-        "label": "The boot camp runs {bootCamp}, {bootCampTime} on campus. Will you be available to attend the full session?",
+        "label": "The boot camp runs {bootCamp}, {bootCampTime} on campus at Rowling Hall. Will you be available to attend the full session?",
         "help": "Full attendance is required. Every participant gets their tools and their use case here."
       },
       "buildWindow": {
@@ -605,8 +628,8 @@
     },
     "closed": {
       "beforeOpen": {
-        "heading": "Applications open soon",
-        "body": "Applications are not open yet. We will announce the date here and through the McCombs Tech Club. Until then, review how the hackathon works and consider forming a team."
+        "heading": "Applications open December 4",
+        "body": "Applications open on December 4, 2026 and close on January 22, 2027. Until then, review how the hackathon works and consider forming a team."
       },
       "afterClose": {
         "heading": "Applications are closed",
@@ -648,9 +671,10 @@
     ]
   },
   "applyCta": {
-    "heading": "Applications open soon",
-    "body": "About 100 seats. Teams preferred. Full attendance at the Feb 5 boot camp required. Decisions by email by Feb 1, 2027.",
-    "closeNote": "Applications close Friday, Jan 22, 2027 at 11:59 PM CT.",
+    "heading": "Applications open December 4",
+    "headingOpen": "Applications are open",
+    "body": "About 100 seats. Teams preferred. Full attendance at the Feb 5 boot camp at Rowling Hall required. AI tool access is provided. Decisions by email by Feb 1, 2027.",
+    "closeNote": "Applications close January 22, 2027 at 11:59 PM CT.",
     "cta": "Apply now"
   }
 }

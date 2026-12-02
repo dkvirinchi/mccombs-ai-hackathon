@@ -231,7 +231,7 @@ export function ApplicationForm() {
  */
 function IntroBullets() {
   const email = stripTodo(content.contact.email);
-  const closeDate = formatDate(content.dates.applicationsClose, { weekday: undefined, hour: undefined });
+  const closeDate = formatDate(content.dates.applicationsClose, { weekday: undefined, month: "long", hour: undefined });
   return (
     <ul className="mt-5 max-w-xl list-disc space-y-2 pl-6 text-lg text-ink marker:text-orange">
       {f.introBullets.map((line) => {

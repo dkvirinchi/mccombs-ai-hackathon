@@ -11,7 +11,7 @@ export function WhoCanApply() {
           <div key={g.title} className="rounded-2xl border border-limestone bg-white p-6">
             <span
               className={`inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
-                g.tag === "Priority" ? "bg-orange text-white" : "bg-limestone-soft text-charcoal"
+                g.tag === "Eligible" ? "bg-orange text-white" : "bg-limestone-soft text-charcoal"
               }`}
             >
               {g.tag}
