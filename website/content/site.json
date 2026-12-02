@@ -43,7 +43,7 @@
   "dates": {
     "applicationsOpen": "2026-11-09T09:00:00-06:00",
     "applicationsClose": "2027-01-22T23:59:00-06:00",
-    "decisionsBy": "2027-01-22",
+    "decisionsBy": "2027-02-01",
     "bootCamp": "2027-02-05",
     "bootCampTime": "9 AM to 3 PM",
     "buildWindow": {
@@ -610,7 +610,7 @@
       },
       "afterClose": {
         "heading": "Applications are closed",
-        "body": "Decisions go out by email by Jan 22, 2027. For questions, contact the organizing team."
+        "body": "Decisions go out by email by Feb 1, 2027. For questions, contact the organizing team."
       }
     },
     "confirmation": {
@@ -649,7 +649,7 @@
   },
   "applyCta": {
     "heading": "Applications open soon",
-    "body": "About 100 seats. Teams preferred. Full attendance at the Feb 5 boot camp required. Decisions by email by Jan 22, 2027.",
+    "body": "About 100 seats. Teams preferred. Full attendance at the Feb 5 boot camp required. Decisions by email by Feb 1, 2027.",
     "closeNote": "Applications close Friday, Jan 22, 2027 at 11:59 PM CT.",
     "cta": "Apply now"
   }

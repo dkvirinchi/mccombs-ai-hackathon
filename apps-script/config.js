@@ -14,7 +14,7 @@
  *   SEND_EMAIL           "true" to send confirmation emails, anything else to skip
  *   FROM_NAME            Sender name shown in the confirmation email
  *   REPLY_TO             Reply-to address for the confirmation email
- *   DECISIONS_BY         Human-readable date shown in the email, e.g. "Jan 30, 2027"
+ *   DECISIONS_BY         Human-readable date shown in the email, e.g. "Feb 1, 2027"
  */
 
 var LABELS = {

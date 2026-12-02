@@ -87,7 +87,7 @@ The site is static and lives on Vercel's free Hobby plan.
 | --- | --- |
 | Site launch, applications open | TBD (form stays closed until `applicationsLive` is on) |
 | Applications close | Jan 22, 2027 |
-| Decisions out | Jan 22, 2027 |
+| Decisions out | Feb 1, 2027 |
 | Boot camp | Feb 5, 2027 |
 | Build window | Feb 5 to 19, 2027 |
 | Demo day | Feb 19, 2027 |
