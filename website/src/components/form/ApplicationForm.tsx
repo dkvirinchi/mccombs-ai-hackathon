@@ -154,7 +154,7 @@ export function ApplicationForm() {
             {f.failure.retryCta}
           </Button>
           <a href={contactMailto} className="inline-flex items-center rounded-full border border-charcoal/30 px-7 py-3.5 font-semibold text-charcoal hover:border-charcoal">
-            {email}
+            {content.contact.label}
           </a>
         </div>
       </div>
