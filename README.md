@@ -85,7 +85,7 @@ The site is static and lives on Vercel's free Hobby plan.
 
 | Milestone | Date |
 | --- | --- |
-| Applications open | Dec 4, 2026 (form stays closed until `applicationsLive` is on) |
+| Applications open | Dec 2, 2026 |
 | Applications close | Jan 22, 2027 |
 | Decisions out | Feb 1, 2027 |
 | Boot camp | Feb 5, 2027 |

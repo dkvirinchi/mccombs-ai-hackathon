@@ -41,7 +41,7 @@
     "venue": "Rowling Hall, McCombs School of Business, Austin, TX"
   },
   "dates": {
-    "applicationsOpen": "2026-12-04T09:00:00-06:00",
+    "applicationsOpen": "2026-12-02T09:00:00-06:00",
     "applicationsClose": "2027-01-22T23:59:00-06:00",
     "decisionsBy": "2027-02-01",
     "bootCamp": "2027-02-05",
@@ -62,7 +62,7 @@
   },
   "features": {
     "_note": "applicationsLive is the on/off switch for the live application form. Leave it false until launch; flip to true and set dates.applicationsOpen/applicationsClose to open it. Test links (PR previews) and local dev always show the form.",
-    "applicationsLive": false,
+    "applicationsLive": true,
     "resumeUpload": true,
     "banner": false,
     "seatMeter": false
