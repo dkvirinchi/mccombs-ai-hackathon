@@ -1,9 +1,8 @@
-import { content, stripTodo } from "@/lib/content";
+import { content, contactMailto } from "@/lib/content";
 import { ButtonLink } from "@/components/layout/Button";
 
 export function Closed({ state }: { state: "before" | "after" }) {
   const c = state === "before" ? content.form.closed.beforeOpen : content.form.closed.afterClose;
-  const email = stripTodo(content.contact.email);
   return (
     <div>
       <h2 className="display text-4xl text-charcoal sm:text-5xl">{c.heading}</h2>
@@ -12,7 +11,7 @@ export function Closed({ state }: { state: "before" | "after" }) {
         <ButtonLink href="/" variant="secondary">
           {content.form.confirmation.homeCta}
         </ButtonLink>
-        <ButtonLink href={`mailto:${email}`} variant="ghost">
+        <ButtonLink href={contactMailto} variant="ghost">
           {content.contact.label}
         </ButtonLink>
       </div>

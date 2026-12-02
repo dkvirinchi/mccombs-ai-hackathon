@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { content, stripTodo } from "@/lib/content";
+import { content, contactEmails, contactMailto } from "@/lib/content";
 import { emptyValues, MIN_USE_CASES, validateAll, validateField, type FieldKey, type FormValues } from "@/lib/schema";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft";
 import { buildPayload, submitApplication, type SubmitResponse } from "@/lib/submit";
@@ -144,7 +144,6 @@ export function ApplicationForm() {
   }
 
   if (status.kind === "failure") {
-    const email = stripTodo(content.contact.email);
     return (
       <div role="alert">
         <h2 className="display text-4xl text-charcoal">{f.failure.heading}</h2>
@@ -154,8 +153,8 @@ export function ApplicationForm() {
           <Button size="lg" onClick={submit}>
             {f.failure.retryCta}
           </Button>
-          <a href={`mailto:${email}`} className="inline-flex items-center rounded-full border border-charcoal/30 px-7 py-3.5 font-semibold text-charcoal hover:border-charcoal">
-            {email}
+          <a href={contactMailto} className="inline-flex items-center rounded-full border border-charcoal/30 px-7 py-3.5 font-semibold text-charcoal hover:border-charcoal">
+            {content.contact.label}
           </a>
         </div>
       </div>
@@ -227,10 +226,9 @@ export function ApplicationForm() {
 
 /**
  * Intro bullets from form.introBullets in content/site.json.
- * {closeDate} becomes dates.applicationsClose and {email} becomes a mailto link to contact.email.
+ * {closeDate} becomes dates.applicationsClose and {email} becomes mailto links to each address in contact.emails.
  */
 function IntroBullets() {
-  const email = stripTodo(content.contact.email);
   const closeDate = formatDate(content.dates.applicationsClose, { weekday: undefined, month: "long", hour: undefined });
   return (
     <ul className="mt-5 max-w-xl list-disc space-y-2 pl-6 text-lg text-ink marker:text-orange">
@@ -241,9 +239,14 @@ function IntroBullets() {
             {before}
             {after !== undefined && (
               <>
-                <a href={`mailto:${email}`} className="break-words font-semibold text-charcoal underline underline-offset-4">
-                  {email}
-                </a>
+                {contactEmails.map((email, i) => (
+                  <span key={email}>
+                    {i > 0 && (i === contactEmails.length - 1 ? " or " : ", ")}
+                    <a href={`mailto:${email}`} className="break-words font-semibold text-charcoal underline underline-offset-4">
+                      {email}
+                    </a>
+                  </span>
+                ))}
                 {after}
               </>
             )}

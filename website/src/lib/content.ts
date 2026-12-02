@@ -4,6 +4,10 @@ import site from "../../content/site.json";
 export type SiteContent = typeof site;
 export const content: SiteContent = site;
 
+/** Organizer contact addresses, and one mailto link that reaches all of them. */
+export const contactEmails: string[] = site.contact.emails;
+export const contactMailto = `mailto:${contactEmails.join(",")}`;
+
 export type Option = { value: string; label: string; description?: string };
 
 /** True when a content value is still a placeholder. Used to style TODOs in dev. */
