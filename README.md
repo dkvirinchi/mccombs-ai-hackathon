@@ -22,7 +22,7 @@ The live form is controlled by `features.applicationsLive` in `website/content/s
 
 | Where | What the form does |
 | --- | --- |
-| Live site, `applicationsLive: false` | Shows "Applications open soon". Nothing can be submitted. |
+| Live site, `applicationsLive: false` | Shows "Applications open December 4". Nothing can be submitted. |
 | Live site, `applicationsLive: true` | Open between `dates.applicationsOpen` and `dates.applicationsClose`, closed outside them. A placeholder date keeps it closed. |
 | PR preview links (Vercel) | Always open, with a "Test mode" note. Submissions go to the TEST sheet. |
 | Local dev (`npm run dev`) | Always open, with a "Test mode" note. With no script URL set, Submit shows the confirmation screen without saving anything. |
@@ -85,7 +85,7 @@ The site is static and lives on Vercel's free Hobby plan.
 
 | Milestone | Date |
 | --- | --- |
-| Site launch, applications open | TBD (form stays closed until `applicationsLive` is on) |
+| Applications open | Dec 4, 2026 (form stays closed until `applicationsLive` is on) |
 | Applications close | Jan 22, 2027 |
 | Decisions out | Feb 1, 2027 |
 | Boot camp | Feb 5, 2027 |
