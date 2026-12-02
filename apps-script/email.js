@@ -34,3 +34,48 @@ function sendConfirmation(d, result) {
     return false;
   }
 }
+
+/**
+ * Organizer notice: one email to the NOTIFY_EMAILS addresses for every saved application,
+ * so organizers can follow up by hand. Skipped when NOTIFY_EMAILS is empty.
+ * Test-link submissions are marked [TEST]. Details stay in the Sheet; the email carries
+ * only what is needed to recognize the applicant.
+ */
+function sendOrganizerNotice(d, result, env) {
+  var to = prop("NOTIFY_EMAILS", "")
+    .split(",")
+    .map(function (e) { return e.trim(); })
+    .filter(function (e) { return e.length > 0; })
+    .join(",");
+  if (!to) return false;
+
+  var tag = env === "prod" ? "" : "[TEST] ";
+  var kind = result.resubmission ? "Updated application" : "New application";
+  var lines = [
+    kind + " for the McCombs AI Hackathon.",
+    "",
+    "Name: " + d.firstName + " " + d.lastName,
+    "Email: " + d.email,
+    "Program: " + LABELS.program[d.program],
+    "Applying as: " + LABELS.applyingAs[d.applyingAs] + (d.teamName ? " (" + d.teamName + ")" : ""),
+    "Reference: " + result.id,
+    "Sheet row: " + result.row,
+    "",
+    "Full answers are in the " + (env === "prod" ? "production" : "TEST") + " Sheet.",
+  ];
+
+  try {
+    MailApp.sendEmail({
+      to: to,
+      subject: tag + kind + ": " + d.firstName + " " + d.lastName,
+      body: lines.join("\n"),
+      name: prop("FROM_NAME", "McCombs AI Hackathon"),
+      replyTo: d.email,
+    });
+    return true;
+  } catch (err) {
+    // A failed notice must not fail the submission; the row is already saved.
+    console.error("Organizer notice failed for " + result.id + ": " + err);
+    return false;
+  }
+}
