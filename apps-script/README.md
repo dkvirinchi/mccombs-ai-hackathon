@@ -23,7 +23,8 @@ A tiny web app that takes the form's JSON, validates it, writes one row per appl
    | `RESUME_FOLDER_ID` | Drive folder ID for resumes (from the folder URL), shared with organizers only |
    | `APPLICATIONS_OPEN` | `2026-11-09T09:00:00-06:00` (same as `dates.applicationsOpen` in `site.json`) |
    | `APPLICATIONS_CLOSE` | `2027-01-22T23:59:00-06:00` (same as `dates.applicationsClose` in `site.json`) |
-   | `SEND_EMAIL` | `false` until launch, then `true` |
+   | `SEND_EMAIL` | `true` to email each applicant a confirmation automatically; `false` if organizers confirm by hand |
+   | `NOTIFY_EMAILS` | Comma-separated organizer addresses that get a notice for every application. Leave empty to skip. |
    | `FROM_NAME` | `McCombs AI Hackathon` |
    | `REPLY_TO` | organizer inbox |
    | `DECISIONS_BY` | Human-readable date, `Feb 1, 2027` |
@@ -50,7 +51,8 @@ Then Deploy > Manage deployments > edit the existing deployment > New version. T
 - `validate.js` mirrors the rules in `website/src/lib/schema.ts`. Change both together.
 - `sheet.js` finds an existing row by EID. A resubmission overwrites the row, keeps the first timestamp and ID, and sets the Duplicate flag. The resume is replaced by whatever the new submission carries: a new file replaces the old one in Drive, and no file withdraws it (the old file is trashed and the share opt-in cleared). Decision and Team assignment are never touched.
 - `Team rows found` and `Priority tier` are formulas so they stay live and organizers can change the rule in the Sheet.
-- Email quota: a consumer Gmail account sends about 100 emails a day, a Workspace account about 1,500. Deploy from a Workspace account if possible.
+- Organizer notices: when `NOTIFY_EMAILS` is set, each saved application sends one email to those addresses with the applicant's name, email, program, team and reference. Replying goes to the applicant.
+- Email quota: Google counts every recipient, so a notice to three organizers uses three. A consumer Gmail account sends about 100 emails a day, a Workspace account about 1,500. Deploy from a Workspace account if possible.
 
 ## Data handling
 

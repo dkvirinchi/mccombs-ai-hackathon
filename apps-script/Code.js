@@ -65,6 +65,7 @@ function doPost(e) {
     if (result.previousResumeLink && result.previousResumeLink !== newResumeLink) trashResume(result.previousResumeLink);
 
     sendConfirmation(v.data, result);
+    sendOrganizerNotice(v.data, result, env);
     return json({ ok: true, id: result.id, resubmission: result.resubmission });
   } catch (err) {
     console.error(err);
