@@ -56,7 +56,7 @@ function validate(body) {
 
     var raw = Array.isArray(body.teammateEmails) ? body.teammateEmails : [];
     var emails = raw.map(function (e) { return str(e).toLowerCase(); }).filter(function (e) { return e.length > 0; });
-    if (emails.length < 1 || emails.length > 3) fields.teammateEmails = "Add between 1 and 3 teammate emails.";
+    if (emails.length < 2 || emails.length > 4) fields.teammateEmails = "Add between 2 and 4 teammate emails.";
     else if (emails.some(function (e) { return !EMAIL_RE.test(e); })) fields.teammateEmails = "That doesn't look like a valid email.";
     else if (emails.indexOf(d.email) >= 0) fields.teammateEmails = "That's your own email. Add your teammates' emails instead.";
     else if (new Set(emails).size !== emails.length) fields.teammateEmails = "You've listed the same email twice.";

@@ -355,7 +355,7 @@ function StepView({ step, values, resume, setResume, errors, update, onNext, onB
     case "emails":
       return (
         <Question label={label} help={meta.help} onNext={onNext} onBack={onBack} nextLabel={nextLabel}>
-          <EmailList values={values.teammateEmails} onChange={(v) => update("teammateEmails", v)} onEnter={onNext} error={error} max={3} />
+          <EmailList values={values.teammateEmails} onChange={(v) => update("teammateEmails", v)} onEnter={onNext} error={error} max={4} />
         </Question>
       );
     case "checkbox":

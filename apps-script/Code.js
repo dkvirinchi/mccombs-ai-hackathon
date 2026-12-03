@@ -98,7 +98,7 @@ function testSubmit() {
     program: "fulltime_mba",
     applyingAs: "team",
     teamName: "Test Team",
-    teammateEmails: ["teammate@utexas.edu"],
+    teammateEmails: ["teammate@utexas.edu", "teammate2@utexas.edu"],
     captain: "yes",
     captainCommit: true,
     bootCamp: "yes",

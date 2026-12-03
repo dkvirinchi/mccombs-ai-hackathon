@@ -34,8 +34,8 @@
     "promise": "From business problem to working AI product in one week.",
     "seats": 100,
     "teamSize": {
-      "min": 2,
-      "max": 4
+      "min": 3,
+      "max": 5
     },
     "organizer": "McCombs Tech Club",
     "venue": "Rowling Hall, McCombs School of Business, Austin, TX"
@@ -48,12 +48,12 @@
     "bootCampTime": "9 AM to 3 PM",
     "buildWindow": {
       "start": "2027-02-05",
-      "end": "2027-02-19",
-      "label": "Feb 5 to 19, 2027"
+      "end": "2027-02-16",
+      "label": "Feb 5 to 16, 2027"
     },
     "demoDay": {
       "date": "2027-02-19",
-      "label": "Thu, Feb 19, 2027"
+      "label": "Fri, Feb 19, 2027"
     }
   },
   "contact": {
@@ -181,7 +181,7 @@
         "options": [
           {
             "label": "True",
-            "answer": "Apply individually. We place individual applicants on teams of two to four, balancing experience across each team."
+            "answer": "Apply individually. We place individual applicants on teams of three to five, balancing experience across each team."
           },
           {
             "label": "False",
@@ -215,7 +215,7 @@
     "body": [
       "Each team receives a real problem from a partner company and has one week to turn it into a working AI product. The deliverable is something people can use, not a slide deck.",
       "The boot camp runs 9 AM to 3 PM on Friday, Feb 5, on campus at Rowling Hall. It covers the AI tools from the ground up and gives every participant the same starting point. Teams then build on their own schedule, with mentors available through the week, and present on demo day.",
-      "No coding or technical background is required. Teams of two to four are preferred; individual applicants are placed on teams."
+      "No coding or technical background is required. Teams of three to five are preferred; individual applicants are placed on teams."
     ],
     "stats": [
       {
@@ -223,7 +223,7 @@
         "label": "seats"
       },
       {
-        "value": "2–4",
+        "value": "3–5",
         "label": "people per team"
       },
       {
@@ -276,7 +276,7 @@
     ],
     "notes": [
       "No coding or technical background is required.",
-      "Teams of two to four are preferred. Individual applicants are placed on teams.",
+      "Teams of three to five are preferred. Individual applicants are placed on teams.",
       "One application per person, including each member of a team."
     ]
   },
@@ -292,16 +292,16 @@
       {
         "title": "Team up",
         "when": "Same day",
-        "body": "Teams of two to four are confirmed and individual applicants are placed. Each team selects a partner problem to work on."
+        "body": "Teams of three to five are confirmed and individual applicants are placed. Each team selects a partner problem to work on."
       },
       {
         "title": "Build",
-        "when": "Feb 5 to 19, 2027",
+        "when": "Feb 5 to 16, 2027",
         "body": "One week to turn the problem into a working product. Mentors and office hours are available through the week. Teams work on their own schedule."
       },
       {
         "title": "Demo day",
-        "when": "Feb 19, 2027",
+        "when": "Friday, Feb 19, 2027",
         "body": "Teams present to the partner companies, McCombs leadership and the Austin technology community. Winners are announced."
       }
     ]
@@ -323,7 +323,7 @@
       },
       {
         "q": "What if I do not have a team?",
-        "a": "Apply individually. Individual applicants are placed on teams of two to four, with experience balanced across each team. Teams are preferred, so if you have teammates in mind, apply together."
+        "a": "Apply individually. Individual applicants are placed on teams of three to five, with experience balanced across each team. Teams are preferred, so if you have teammates in mind, apply together."
       },
       {
         "q": "How big can a team be?",
@@ -391,7 +391,7 @@
       },
       "applyingAs": {
         "label": "Are you applying with a team or on your own?",
-        "help": "Teams are 2 to 4 people and are preferred in selection."
+        "help": "Teams are 3 to 5 people and are preferred in selection."
       },
       "teamName": {
         "label": "What's your team name?",
@@ -400,7 +400,7 @@
       },
       "teammateEmails": {
         "label": "What are your teammates' emails?",
-        "help": "1 to 3 addresses, not including yours (teams are 2 to 4 people).",
+        "help": "2 to 4 addresses, not including yours (teams are 3 to 5 people).",
         "placeholder": "teammate@utexas.edu",
         "addLabel": "Add another teammate",
         "removeLabel": "Remove"
@@ -490,12 +490,12 @@
         {
           "value": "team",
           "label": "With a team",
-          "description": "A team of 2 to 4. Every member submits their own application with the same team name."
+          "description": "A team of 3 to 5. Every member submits their own application with the same team name."
         },
         {
           "value": "solo",
           "label": "On my own",
-          "description": "We'll do our best to place you on a team of 2 to 4, but placement isn't guaranteed."
+          "description": "We'll do our best to place you on a team of 3 to 5, but placement isn't guaranteed."
         }
       ],
       "aiSubscription": [
@@ -618,7 +618,7 @@
       "eidFormat": "An EID is letters followed by numbers, like abc123.",
       "emailFormat": "That doesn't look like a valid email.",
       "teamNameLength": "Team names are 2 to 40 characters.",
-      "teammateCount": "Add between 1 and 3 teammate emails.",
+      "teammateCount": "Add between 2 and 4 teammate emails.",
       "teammateSelf": "That's your own email. Add your teammates' emails instead.",
       "teammateDuplicate": "You've listed the same email twice.",
       "useCases": "Pick at least 3 business areas.",

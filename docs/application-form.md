@@ -25,7 +25,7 @@ The apply page opens with four bullets (`form.introBullets`); `{closeDate}` and 
 | 3 | `program` | Program | Full-time MBA / TEMBA / Part-time or other | Always |
 | 4 | `applyingAs` | Team or on your own | Team / Solo. Solo copy says placement is best effort, not guaranteed | Always |
 | 5 | `teamName` | Team name | 2 to 40 chars | Team |
-| 6 | `teammateEmails` | Teammates' emails | 1 to 3 valid emails (teams are 2 to 4 people) | Team |
+| 6 | `teammateEmails` | Teammates' emails | 2 to 4 valid emails (teams are 3 to 5 people) | Team |
 | 7 | `captain` | Will you be your team's captain? | Yes / No, with bullets on the role | Team |
 | 8 | `captainCommit` | Captain commitment | Checkbox, required | Team and captain = Yes |
 | 9 | `bootCamp` | "The boot camp runs {date}, {time}..." | Yes / Not sure yet / No | Always |
