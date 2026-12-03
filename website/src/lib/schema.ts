@@ -81,7 +81,7 @@ export function teamErrors(values: TeamFields): {
   if (teamName.length < 2 || teamName.length > 40 || CONTROL_RE.test(teamName)) teamNameError = err.teamNameLength;
 
   let emailsError: string | null = null;
-  if (emails.length < 1 || emails.length > 3) emailsError = err.teammateCount;
+  if (emails.length < 2 || emails.length > 4) emailsError = err.teammateCount;
   else if (emails.some((e) => !EMAIL_RE.test(e))) emailsError = err.emailFormat;
   else if (emails.includes(self)) emailsError = err.teammateSelf;
   else if (new Set(emails).size !== emails.length) emailsError = err.teammateDuplicate;
