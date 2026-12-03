@@ -209,6 +209,13 @@
       "cta": "Apply now"
     }
   },
+  "video": {
+    "lead": "One minute",
+    "heading": "Watch the overview",
+    "label": "McCombs AI Hackathon overview video",
+    "src": "/video/hackathon.mp4",
+    "poster": "/video/poster.jpg"
+  },
   "whatIsIt": {
     "heading": "What participants do",
     "lead": "A one-week build sprint",
