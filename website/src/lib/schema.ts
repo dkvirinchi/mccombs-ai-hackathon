@@ -12,7 +12,7 @@ const opts = content.form.options;
 
 const values = (list: { value: string }[]) => list.map((o) => o.value) as [string, ...string[]];
 
-export const EID_RE = /^[a-z]{2,8}[0-9]{1,6}$/i;
+export const EID_RE = /^[a-z][a-z0-9]{1,13}$/i;
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Line breaks and other control characters are not allowed in names (mirrors CONTROL_RE in validate.js). */
 export const CONTROL_RE = /[\u0000-\u001f\u007f]/;

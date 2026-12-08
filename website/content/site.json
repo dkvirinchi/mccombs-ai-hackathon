@@ -615,7 +615,7 @@
     "errors": {
       "required": "This one's required.",
       "nameLength": "Please enter a name between 1 and 40 characters.",
-      "eidFormat": "An EID is letters followed by numbers, like abc123.",
+      "eidFormat": "An EID is letters and numbers only, like abc123 or jsmith.",
       "emailFormat": "That doesn't look like a valid email.",
       "teamNameLength": "Team names are 2 to 40 characters.",
       "teammateCount": "Add between 2 and 4 teammate emails.",
