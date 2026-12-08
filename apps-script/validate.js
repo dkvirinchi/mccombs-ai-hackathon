@@ -3,7 +3,7 @@
  * If you change a rule here, change it there too.
  */
 
-var EID_RE = /^[a-z]{2,8}[0-9]{1,6}$/i;
+var EID_RE = /^[a-z][a-z0-9]{1,13}$/i;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Line breaks and other control characters are not allowed in names: they end up in file names and email subjects.
 var CONTROL_RE = /[\u0000-\u001f\u007f]/;
@@ -35,7 +35,7 @@ function validate(body) {
   if (d.lastName.length < 1 || d.lastName.length > 40 || CONTROL_RE.test(d.lastName)) fields.lastName = "Please enter a name between 1 and 40 characters.";
 
   d.eid = str(body.eid).toLowerCase();
-  if (!EID_RE.test(d.eid)) fields.eid = "An EID is letters followed by numbers, like abc123.";
+  if (!EID_RE.test(d.eid)) fields.eid = "An EID is letters and numbers only, like abc123 or jsmith.";
 
   d.email = str(body.email).toLowerCase();
   if (!EMAIL_RE.test(d.email)) fields.email = "That doesn't look like a valid email.";

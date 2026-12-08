@@ -21,7 +21,7 @@ The apply page opens with four bullets (`form.introBullets`); `{closeDate}` and 
 | # | Keys | Screen | Answer | Shown when |
 | --- | --- | --- | --- | --- |
 | 1 | `firstName`, `lastName` | What's your name? (two boxes, heading copy in `fields.name`) | Text, 1 to 40 chars each | Always |
-| 2 | `eid`, `email` | Your UT EID and email (heading copy in `fields.contact`) | EID: letters then digits, dedupe key. Email: any valid address | Always |
+| 2 | `eid`, `email` | Your UT EID and email (heading copy in `fields.contact`) | EID: 2 to 14 letters and digits starting with a letter (digits optional), dedupe key. Email: any valid address | Always |
 | 3 | `program` | Program | Full-time MBA / TEMBA / Part-time or other | Always |
 | 4 | `applyingAs` | Team or on your own | Team / Solo. Solo copy says placement is best effort, not guaranteed | Always |
 | 5 | `teamName` | Team name | 2 to 40 chars | Team |
