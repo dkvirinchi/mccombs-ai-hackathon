@@ -210,7 +210,6 @@
     }
   },
   "video": {
-    "lead": "One minute",
     "heading": "Watch the overview",
     "label": "McCombs AI Hackathon overview video",
     "src": "/video/hackathon.mp4",

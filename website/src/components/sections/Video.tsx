@@ -6,7 +6,7 @@ export function Video() {
   const v = content.video;
   return (
     <Section id="video" tone="limestone">
-      <SectionHeading lead={v.lead} heading={v.heading} />
+      <SectionHeading heading={v.heading} />
       <video
         className="mt-10 aspect-video w-full rounded-3xl bg-charcoal shadow-lg"
         controls
